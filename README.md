@@ -1,3 +1,7 @@
+## UPDATE
+On 14.08.2026 I made new version on new branch that is made using Claude Code with SvelteKit and remade layout but functionally it is the same
+Live at: https://mzak-dev.github.io/RadiohubPL/
+
 ## RadioHub
 
 RadioHub is a web application I created a few years ago while learning to program. The project aimed to build a simple interface for playing online radio stations. I used front-end technologies such as HTML, CSS, JS, and the Bootstrap framework to ensure responsiveness and an aesthetically pleasing design.
