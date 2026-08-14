@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<link rel="icon" href="/RadiohubPL/icons/favicon.svg" />
+		<link rel="apple-touch-icon" href="/RadiohubPL/icons/icon-192.png" />
+		<link rel="manifest" href="/RadiohubPL/manifest.webmanifest" />
+		<meta name="theme-color" content="#080b0a" />
+		<script>
+			// Applied before first paint so the page never flashes the wrong theme.
+			try {
+				var stored = localStorage.getItem('radiohub:theme');
+				var t = stored ? JSON.parse(stored) : null;
+				if (t !== 'light' && t !== 'dark') {
+					t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+				}
+				document.documentElement.dataset.theme = t;
+				document.documentElement.style.colorScheme = t;
+			} catch (e) {
+				/* storage disabled — the dark default in the markup stands */
+			}
+		</script>
+		<link href="/RadiohubPL/_app/immutable/entry/start.DfiDuUz4.js" rel="modulepreload">
+		<link href="/RadiohubPL/_app/immutable/chunks/D17JdIKW.js" rel="modulepreload">
+		<link href="/RadiohubPL/_app/immutable/chunks/XIex57xk.js" rel="modulepreload">
+		<link href="/RadiohubPL/_app/immutable/entry/app.D5EPmMur.js" rel="modulepreload">
+		<link href="/RadiohubPL/_app/immutable/chunks/xihTtKlq.js" rel="modulepreload">
+		<link href="/RadiohubPL/_app/immutable/nodes/0.Ca8JaFIE.js" rel="modulepreload">
+		<link href="/RadiohubPL/_app/immutable/chunks/BSdQ0zxg.js" rel="modulepreload">
+		
+		<link href="/RadiohubPL/_app/immutable/assets/stations.CVN31ZJG.css" rel="stylesheet">
+		<link href="/RadiohubPL/_app/immutable/assets/0.B3Glpa-U.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">
+			<script>
+				{
+					__sveltekit_r78r2o = {
+						base: "/RadiohubPL",
+						assets: "/RadiohubPL"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/RadiohubPL/_app/immutable/entry/start.DfiDuUz4.js"),
+						import("/RadiohubPL/_app/immutable/entry/app.D5EPmMur.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '/RadiohubPL/service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised);
+						});
+					}
+				}
+			</script>
+		</div>
+	</body>
+</html>

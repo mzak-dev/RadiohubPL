@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mzak-dev.github.io/RadiohubPL/sitemap.xml
