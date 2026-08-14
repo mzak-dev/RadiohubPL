@@ -1,14 +1,29 @@
 {
-  "name": "radio_hub_pl",
-  "version": "0.9.0",
-  "description": "Wszystkie Radiostacje W Jednym Miejscu A Teraz W Wygodnej Aplikacji",
-  "main": "index.js",
-  "scripts": {
-    "test": "start"
+  "name": "radiohub",
+  "version": "1.0.0",
+  "description": "RadioHub — polskie stacje radiowe online. SvelteKit + Svelte 5.",
+  "type": "module",
+  "license": "ISC",
+  "author": "Mateusz Żak",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20"
   },
-  "keywords": [
-    "radio"
-  ],
-  "author": "Dziq Digital",
-  "license": "ISC"
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "check:streams": "node scripts/check-streams.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.10",
+    "@sveltejs/kit": "^2.70.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.0",
+    "svelte": "^5.56.9",
+    "svelte-check": "^4.7.6",
+    "typescript": "^5.9.3",
+    "vite": "^8.2.1"
+  }
 }

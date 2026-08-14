@@ -1,0 +1,68 @@
+name: Deploy to GitHub Pages
+
+# Publishes the built site to the `gh-pages` branch.
+#
+# Why gh-pages rather than actions/deploy-pages: the `github-pages` deployment
+# environment only allows deployments from the repository's DEFAULT branch unless its
+# branch policy is changed. Pushing the build output to a branch sidesteps that
+# entirely, so this deploys from a feature branch with no repository settings to fight.
+#
+# ONE-TIME SETUP (after this workflow's first successful run creates the branch):
+#   Settings → Pages → Source: "Deploy from a branch" → gh-pages / (root)
+
+on:
+  push:
+    branches:
+      - claude/svelte-refactor-gx3jj1
+      - master # so the workflow keeps working once this is merged
+  workflow_dispatch:
+
+# Required to push the gh-pages branch.
+permissions:
+  contents: write
+
+# Overlapping pushes must not interleave deploys.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Reads the pnpm version from the `packageManager` field in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build
+        env:
+          # Site lives at https://mzak-dev.github.io/RadiohubPL/, so every asset URL
+          # needs that prefix. For a custom domain at the apex, set this to an empty
+          # string and add static/CNAME (see README).
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: pnpm build
+
+      - name: Publish to gh-pages
+        run: |
+          set -euo pipefail
+          cd build
+          # Orphan history, force-pushed: gh-pages stays a single commit instead of
+          # accumulating a build artefact per deploy.
+          git init -q
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Deploy ${GITHUB_SHA}"
+          git push -f \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            HEAD:gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
